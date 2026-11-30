@@ -8,10 +8,6 @@ const productSchema = new mongoose.Schema({
     description: {
         type: String
     },
-    category: {
-        type: String,
-        required: true
-    },
     quantity: {
         type: Number,
         required: true,
@@ -21,10 +17,15 @@ const productSchema = new mongoose.Schema({
         type: Number,
         required: true,
         min: [0.01, 'Price must be at least 0.01']
+    },
+    category: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Category",
+        required: true
     }
 }, {
     timestamps: true
 })
 
-const productModel = mongoose.model("product", productSchema);
+const productModel = mongoose.model("Product", productSchema);
 export default productModel;

@@ -1,4 +1,5 @@
 import productModel from "../models/product.model.js";
+import categoryModel from "../models/category.model.js";
 
 export async function createProduct(req, res) {
 
@@ -8,26 +9,33 @@ export async function createProduct(req, res) {
     if (!data.name || !data.category || !data.quantity || !data.price) {
         return res.status(400).json({ message: "Every fields are required" });
     }
+    const categoryId = data.category;
+
+    const category = await categoryModel.findById(categoryId);
+
+    if (!category) {
+        return res.status(404).json({ message: "Category not found" });
+    }
 
     //business logic
     const updatedName = `SajiloStock: ${data.name}`;
 
     //save data
-    const product = await productModel.create({
+    const Product = await productModel.create({
         name: updatedName,
         description: data.description,
-        category: data.category,
+        category: categoryId,
         quantity: data.quantity,
         price: data.price
     })
 
-    if (!product) {
+    if (!Product) {
         return res.status(500).json({ message: "Internal server error" })
     }
 
     return res.status(201).json({
         message: "Product created successfully",
-        data: product
+        data: Product
     })
 }
 
@@ -40,7 +48,7 @@ export async function getProducts(req, res) {
     //offset calculate
     const offset = (page - 1) * perPage;
 
-    const product = await productModel.find().skip(offset).limit(perPage).sort({ createdAt: -1 }); //typeof offset and perPage must be number
+    const Product = await productModel.find().skip(offset).limit(perPage).sort({ createdAt: -1 }).populate("category", "name"); //typeof offset and perPage must be number
 
     const totalProducts = await productModel.countDocuments();
 
@@ -49,7 +57,7 @@ export async function getProducts(req, res) {
     console.log("Request ID:", req["request-id"]);
     return res.status(200).json({
         message: "Product fetched successfully",
-        data: product,
+        data: Product,
         pagination: {
             totalProducts,
             totalPages,
@@ -59,18 +67,33 @@ export async function getProducts(req, res) {
     })
 }
 
-// async function getOneProduct(req, res) {
-//     const product = await productModel.find({
-//         productId
-//     })
+export async function getOneProduct(req, res) {
+    const Product = await productModel.findById(req.params.id).populate("category", "name");
 
-// }
+    if (!Product) {
+        return res.status(404).json({ message: "Product not found" })
+    }
+
+    return res.status(200).json({
+        message: "Product fetched successfully",
+        data: Product
+    })
+}
 
 export async function updateProduct(req, res) {
     const data = req.body;
     const productId = req.params;
 
-    const product = await productModel.findByIdAndUpdate(productId.id, {
+    if (data.category) {
+        const category = await categoryModel.findById(data.category);
+
+        if (!category) {
+            return res.status(404).json({
+                message: "Category not found"
+            })
+        }
+    }
+    const Product = await productModel.findByIdAndUpdate(productId.id, {
         name: data.name,
         description: data.description,
         category: data.category,
@@ -80,22 +103,22 @@ export async function updateProduct(req, res) {
         returnDocument: "after"
     })
 
-    if (!product) {
+    if (!Product) {
         return res.status(404).json({ message: "Product not found" })
     }
 
     return res.status(200).json({
-        message: "Product fetched successfully",
-        data: product
+        message: "Product updated successfully",
+        data: Product
     })
 }
 
 export async function deleteProduct(req, res) {
     const productId = req.params;
 
-    const product = await productModel.findByIdAndDelete(productId.id)
+    const Product = await productModel.findByIdAndDelete(productId.id)
 
-    if (!product) {
+    if (!Product) {
         return res.status(404).json({ message: "Product not found" })
     }
 
