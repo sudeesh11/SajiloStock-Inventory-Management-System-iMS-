@@ -12,7 +12,7 @@ import userModel from "../models/user.model.js"
 import { Env } from "../config/env.config.js"
 
 export async function createUser(req, res) {
-    const { email, password, fullName } = req.body;
+    const { email, password, fullName, role } = req.body;
 
     if (!email || !fullName || !password) {
         return res.status(400).json({ message: "All fields are required" });
@@ -34,7 +34,8 @@ export async function createUser(req, res) {
     const user = await userModel.create({
         email: email,
         fullName: fullName,
-        password: hashedPassword
+        password: hashedPassword,
+        role: role
     })
 
     if (!user) {
