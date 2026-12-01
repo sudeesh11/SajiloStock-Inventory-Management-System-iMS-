@@ -68,4 +68,18 @@ export async function loginUser(req, res) {
     if (!isPasswordMatch) {
         return res.status(401).json({ message: "Invalid password, please try again" });
     }
+
+
+    const payload = {
+        _id: user._id,
+        email: user.email,
+        fullName: user.fullName,
+        role: user.role
+    }
+    const token = jwt.sign(payload, Env.jwtSecretKey, { expiresIn: "3d" });
+
+    return res.status(200).json({
+        message: "Login successful",
+        accessToken: token
+    })
 }

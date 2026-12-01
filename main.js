@@ -9,6 +9,7 @@ const app = express();
 
 app.use(express.json());
 
+
 app.use("/product", productRoutes);
 app.use("/category", categoryRoutes);
 app.use("/user", userRoutes);
