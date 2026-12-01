@@ -5,8 +5,8 @@ const productRoutes = Router();
 
 productRoutes.post("/", createProduct);
 productRoutes.get("/", getProducts);
-productRoutes.get("/:id", getOneProduct)
+productRoutes.get("/:id", getOneProduct);
 productRoutes.patch("/:id", updateProduct);
-productRoutes.delete("/:id", deleteProduct)
+productRoutes.delete("/:id", deleteProduct);
 
 export default productRoutes;

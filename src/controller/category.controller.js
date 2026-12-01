@@ -94,7 +94,9 @@ export async function deleteCategory(req, res) {
     }
     const categoryproductNumber = await productModel.countDocuments({ category: categoryId.id })
     if (categoryproductNumber > 0) {
-        return res.status(400).json({ message: "Bad Request" })
+        return res.status(400).json({
+            message: "Cannot delete category because products are associated with it"
+        })
     }
     await categoryModel.findByIdAndDelete(categoryId.id)
 
