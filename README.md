@@ -28,3 +28,164 @@ The primary goal of this project is to simplify inventory management by providin
 - **Category Management:** Create, retrieve, update, and delete product categories.
 - **Stock-In:** Increase product stock quantities.
 - **Stock-Out:** Decrease product stock quantities.
+
+## Architecture
+
+SajiloStock follows the Model-View-Controller (MVC) architectural pattern, with separate routing and middleware layers to maintain a modular and organized backend structure.
+
+The architecture separates the application into the following components:
+
+- **Model:** Defines the data structure and handles database interactions using Mongoose.
+- **View:** Since this project is a backend REST API, it does not contain a traditional frontend view layer. Instead, controllers return JSON responses to clients.
+- **Controller:** Handles incoming requests, processes application logic, interacts with models, and sends appropriate responses.
+- **Routes:** Defines API endpoints and maps incoming requests to their respective controller functions.
+- **Middleware:** Handles authentication and role-based authorization before requests reach protected controller functions.
+
+This separation of responsibilities improves code organization, maintainability, and scalability.
+
+## Project Structure
+
+```text
+SajiloStock/
+├── src/
+│   ├── config/
+│   │   ├── db.connect.js
+│   │   └── env.config.js
+│   ├── controller/
+│   │   ├── category.controller.js
+│   │   ├── product.controller.js
+│   │   ├── stock.controller.js
+│   │   └── user.controller.js
+│   ├── middleware/
+│   │   ├── auth.middleware.js
+│   │   └── role.middleware.js
+│   ├── models/
+│   │   ├── category.model.js
+│   │   ├── product.model.js
+│   │   ├── stock.model.js
+│   │   └── user.model.js
+│   └── routes/
+│       ├── category.routes.js
+│       ├── product.routes.js
+│       ├── stock.routes.js
+│       └── user.routes.js
+├── .gitignore
+├── main.js
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+### Directory Description
+
+- **config:** Contains database connection and environment configuration.
+- **controller:** Handles HTTP requests and application logic.
+- **middleware:** Contains authentication and role-based authorization middleware.
+- **models:** Defines database schemas and models using Mongoose.
+- **routes:** Defines API endpoints and maps them to their respective controllers.
+- **main.js:** Application entry point that initializes the Express server and database connection.
+
+## Installation and Setup
+
+### Prerequisites
+
+Make sure you have the following installed or configured:
+
+- [Node.js](https://nodejs.org/) (LTS version recommended)
+- npm (comes with Node.js)
+- [MongoDB Atlas](https://www.mongodb.com/products/platform/atlas-database) account
+- [Git](https://git-scm.com/)
+- [Postman](https://www.postman.com/) (for API testing)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/sudeesh11/SajiloStock-Inventory-Management-System-iMS-.git
+cd SajiloStock-Inventory-Management-System-iMS-
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file in the project root directory:
+
+```env
+PORT=5001
+DATABASE_CONNECTION_STRING=your_mongodb_atlas_connection_string
+JWT_SECRET_KEY=your_secret_key
+```
+
+Replace the placeholder values with your actual configuration.
+
+- **PORT:** Port on which the server runs.
+- **DATABASE_CONNECTION_STRING:** MongoDB Atlas connection string.
+- **JWT_SECRET_KEY:** Secret key used for JWT signing and verification.
+
+**Note:** Never commit your `.env` file or expose your database credentials and JWT secret.
+
+### 4. Start the Server
+
+For development:
+
+```bash
+npm run dev
+```
+
+Or start the application directly:
+
+```bash
+npm start
+```
+
+## API Endpoints
+The server will start on the configured port.
+
+### HTTP Methods
+
+| Method | Description |
+|---|---|
+| GET | Retrieve resources |
+| POST | Create resources or perform operations |
+| PATCH | Partially update existing resources |
+| DELETE | Delete resources |
+
+### User Routes
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| POST | `/user/register` | Register a new user | Not Required |
+| POST | `/user/login` | Authenticate an existing user | Not Required |
+
+### Product Routes
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| POST | `/product` | Create a new product | Required |
+| GET | `/product` | Retrieve all products | Required |
+| GET | `/product/:id` | Retrieve a product by ID | Required |
+| PATCH | `/product/:id` | Update product details | Required |
+| DELETE | `/product/:id` | Delete a product | Admin Only |
+
+### Category Routes
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| POST | `/category` | Create a new category | Not Required |
+| GET | `/category` | Retrieve all categories | Not Required |
+| GET | `/category/:id` | Retrieve a category by ID | Not Required |
+| PATCH | `/category/:id` | Update category details | Not Required |
+| DELETE | `/category/:id` | Delete a category | Not Required |
+
+### Stock Routes
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| POST | `/stock/in` | Increase product stock quantity | Required |
+| POST | `/stock/out` | Decrease product stock quantity | Required |
+
+**Note:** Replace `:id` with the actual MongoDB document ID when making requests. Protected endpoints require a valid JWT access token.
