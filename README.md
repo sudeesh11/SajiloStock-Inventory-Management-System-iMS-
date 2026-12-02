@@ -18,3 +18,13 @@ The primary goal of this project is to simplify inventory management by providin
 - **Password Hashing:** bcrypt
 - **Environment Configuration:** dotenv
 - **API Testing:** Postman
+
+## Features
+
+- **User Authentication:** User registration and login.
+- **JWT Authentication:** Secure authentication using JSON Web Tokens.
+- **Role-Based Authorization:** Different access permissions for Admin and User roles.
+- **Product Management:** Create, retrieve, update, and delete products.
+- **Category Management:** Create, retrieve, update, and delete product categories.
+- **Stock-In:** Increase product stock quantities.
+- **Stock-Out:** Decrease product stock quantities.
