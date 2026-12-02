@@ -189,3 +189,133 @@ The server will start on the configured port.
 | POST | `/stock/out` | Decrease product stock quantity | Required |
 
 **Note:** Replace `:id` with the actual MongoDB document ID when making requests. Protected endpoints require a valid JWT access token.
+
+## Authentication and Authorization
+
+SajiloStock uses JSON Web Tokens (JWT) to authenticate users and protect API endpoints.
+
+### Authentication Process
+
+1. Users register an account using their details.
+2. Registered users log in using their email and password.
+3. Upon successful login, the server generates a JWT access token.
+4. The client includes the token in the Authorization header when accessing protected endpoints.
+5. Authentication middleware verifies the token before allowing access to protected resources.
+
+### Authorization
+
+The system implements role-based authorization with two roles:
+
+- **Admin:** Has administrative permissions, including the ability to delete products.
+- **User:** Can access authenticated product and stock management operations, subject to route permissions.
+
+### Authorization Header
+
+For protected endpoints, include the JWT access token in the request header:
+
+```http
+Authorization: Bearer <your_access_token>
+```
+
+## API Request Examples
+
+The following examples demonstrate how to interact with the SajiloStock API.
+
+### User Registration
+
+**POST** `/user/register`
+
+```json
+{
+  "fullName": "John Doe",
+  "email": "john@example.com",
+  "password": "password123"
+}
+```
+
+### User Login
+
+**POST** `/user/login`
+
+```json
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+```
+
+### Create Product
+
+**POST** `/product`
+
+```json
+{
+  "name": "Wireless Keyboard",
+  "description": "RGB backlit mechanical keyboard",
+  "category": "CATEGORY_ID",
+  "quantity": 25,
+  "price": 3500
+}
+```
+
+### Stock-In
+
+**POST** `/stock/in`
+
+```json
+{
+  "productId": "PRODUCT_ID",
+  "quantity": 10
+}
+```
+
+### Stock-Out
+
+**POST** `/stock/out`
+
+```json
+{
+  "productId": "PRODUCT_ID",
+  "quantity": 5
+}
+```
+
+**Note:** Replace placeholder IDs with valid MongoDB document IDs. Protected endpoints require a valid JWT access token.
+
+## Pagination
+
+SajiloStock supports pagination for retrieving records, allowing clients to request data in smaller sets.
+
+Pagination uses the following query parameters:
+
+| Parameter | Description | Default Value |
+|---|---|---|
+| `page` | Specifies the requested page number | 1 |
+| `perPage` | Specifies the number of records per page | 10 |
+
+**Example Request:**
+
+```http
+GET /product?page=1&perPage=10
+```
+
+## Database Models
+
+SajiloStock uses MongoDB as its database and Mongoose as its Object Data Modeling (ODM) library.
+
+The application contains the following models:
+
+- **User Model:** Stores user information and authentication-related data.
+- **Product Model:** Stores product details, including name, description, category, quantity, and price.
+- **Category Model:** Stores product category information.
+- **Stock Model:** Represents stock-related information used in stock-in and stock-out operations.
+
+## Future Improvements
+
+The following enhancements are planned for future development:
+
+- Stock transaction history and reporting.
+- Improved error handling and validation.
+- Additional inventory analytics and reporting.
+- Enhanced role-based access control.
+- More comprehensive API testing.
